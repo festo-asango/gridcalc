@@ -3,12 +3,12 @@
 **A spreadsheet engine in plain JavaScript, with the formula language, dependency graph and
 incremental recalculation behind Excel and Google Sheets. Zero dependencies.**
 
-![CI](https://github.com/sharp-boy799/gridcalc/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/festo-asango/gridcalc/actions/workflows/ci.yml/badge.svg)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-f7df1e?logo=javascript&logoColor=black)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-### ▶ [Try the live demo](https://sharp-boy799.github.io/gridcalc/)
+### ▶ [Try the live demo](https://festo-asango.github.io/gridcalc/)
 
 <p align="center">
   <img src="docs/screenshot.png" width="860" alt="gridcalc in the browser: a budget sheet whose dependent cells flash green after an edit">
