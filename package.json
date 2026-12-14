@@ -1,0 +1,16 @@
+{
+  "name": "gridcalc",
+  "version": "0.1.0",
+  "description": "A spreadsheet engine in plain JavaScript: formula parser, dependency graph, incremental recalculation",
+  "type": "module",
+  "main": "src/sheet.js",
+  "exports": "./src/sheet.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve ."
+  },
+  "keywords": ["spreadsheet", "formula", "parser", "dependency-graph", "excel"],
+  "author": "Festo Asango",
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}

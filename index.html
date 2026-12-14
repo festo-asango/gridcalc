@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gridcalc: a spreadsheet engine in plain JavaScript</title>
+  <meta name="description" content="A spreadsheet engine with a formula parser, dependency graph and incremental recalculation. No dependencies.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%233b82f6'/><path d='M1 6h14M1 11h14M6 1v14M11 1v14' stroke='white' stroke-width='1.2'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▦</span>
+      <span class="name">gridcalc</span>
+      <span class="tag">spreadsheet engine · zero dependencies</span>
+    </div>
+    <nav class="actions">
+      <button id="btn-demo" title="Reload the demo sheet">Demo</button>
+      <button id="btn-clear" title="Clear every cell">Clear</button>
+      <button id="btn-csv" title="Download computed values as CSV">Export CSV</button>
+      <button id="btn-bench" title="Recalculate a 20,000-cell dependency chain">Benchmark</button>
+      <a class="gh" href="https://github.com/sharp-boy799/gridcalc">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <div class="formula-bar">
+    <div id="cell-name" class="cell-name">A1</div>
+    <span class="fx">ƒx</span>
+    <input id="formula-input" spellcheck="false" autocomplete="off" placeholder="Type a value or a formula like =SUM(A1:A5)">
+  </div>
+
+  <main class="layout">
+    <div class="grid-wrap" id="grid-wrap">
+      <table class="grid" id="grid"></table>
+    </div>
+    <aside class="panel">
+      <h2>Selected cell</h2>
+      <dl class="info">
+        <dt>Value</dt><dd id="info-value">–</dd>
+        <dt>Reads</dt><dd id="info-precedents" class="chips">–</dd>
+        <dt>Used by</dt><dd id="info-dependents" class="chips">–</dd>
+      </dl>
+      <p class="legend">
+        <span class="swatch prec"></span> inputs of this cell
+        <span class="swatch dep"></span> cells that use it
+        <span class="swatch flash"></span> just recalculated
+      </p>
+      <h2>Try this</h2>
+      <ul class="tips">
+        <li>Change <b>B4</b> (salaries) and watch only the affected cells flash.</li>
+        <li>Change a score in column <b>K</b>, and the grade comes from <code>VLOOKUP</code>.</li>
+        <li>Type <code>=C12</code> into <b>C11</b> to create a loop and see <code>#CIRC!</code>.</li>
+        <li>Copy <b>D4</b> (Ctrl+C) and paste it in <b>D10</b> (Ctrl+V): references shift.</li>
+      </ul>
+      <h2>Keys</h2>
+      <ul class="keys">
+        <li><kbd>Enter</kbd> edit / commit</li>
+        <li><kbd>Esc</kbd> cancel</li>
+        <li><kbd>↑ ↓ ← →</kbd> <kbd>Tab</kbd> move</li>
+        <li><kbd>Del</kbd> clear</li>
+        <li><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> copy, paste</li>
+      </ul>
+      <h2>Functions</h2>
+      <p class="fns" id="fn-list"></p>
+    </aside>
+  </main>
+
+  <footer class="status" id="status">Ready</footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
